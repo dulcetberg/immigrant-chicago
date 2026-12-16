@@ -1,0 +1,453 @@
+year,label,n,group
+1920,Armenia,361.0,Russia & former USSR
+1920,Australia,352.0,Other & not reported
+1920,Austria,30326.0,Austria
+1920,Belgium,3078.0,Other Europe
+1920,Bulgaria,77.0,Other Europe
+1920,Canada French,2419.0,Canada
+1920,Canada: other,23604.0,Canada
+1920,Czechoslovakia,50244.0,Czechoslovakia
+1920,Denmark,11260.0,"Norway, Denmark & Finland"
+1920,England,26394.0,United Kingdom
+1920,Finland,438.0,"Norway, Denmark & Finland"
+1920,France,4597.0,Other Europe
+1920,Germany,111944.0,Germany
+1920,Greece,11450.0,Greece
+1920,Hungary,26002.0,Hungary
+1920,Ireland,56715.0,Ireland
+1920,Italy,59127.0,Italy
+1920,Lithuania,18904.0,Lithuania
+1920,Luxenburg,899.0,Other Europe
+1920,Mexico,1132.0,Mexico
+1920,Netherlands,8789.0,Other Europe
+1920,Norway,20497.0,"Norway, Denmark & Finland"
+1920,Other countries,6702.0,Other & not reported
+1920,Palestine,43.0,Middle East
+1920,Persia,562.0,Middle East
+1920,Poland,135310.0,Poland
+1920,Rumania,5116.0,Romania
+1920,Russia,101803.0,Russia & former USSR
+1920,Scotland,9899.0,United Kingdom
+1920,Sweden,58359.0,Sweden
+1920,Switzerland,3446.0,Other Europe
+1920,Syria,245.0,Middle East
+1920,Turkey,87.0,Middle East
+1920,Whales,1595.0,United Kingdom
+1920,Yugoslavia,9581.0,Yugoslavia & successors
+1930,All Other,15937.0,Other & not reported
+1930,Austria,24646.0,Austria
+1930,Belgium,4106.0,Other Europe
+1930,Canada,29831.0,Canada
+1930,Czechoslovakia,48814.0,Czechoslovakia
+1930,Denmark,12502.0,"Norway, Denmark & Finland"
+1930,England and Wales,27813.0,United Kingdom
+1930,Finland,2261.0,"Norway, Denmark & Finland"
+1930,France,4555.0,Other Europe
+1930,Germany,111366.0,Germany
+1930,Greece,14815.0,Greece
+1930,Hungary,15337.0,Hungary
+1930,Irish Free State,47385.0,Ireland
+1930,Italy,73960.0,Italy
+1930,Lithuania,31430.0,Lithuania
+1930,Netherlands,9185.0,Other Europe
+1930,Northern Ireland,7404.0,Ireland
+1930,Norway,21740.0,"Norway, Denmark & Finland"
+1930,Poland,149622.0,Poland
+1930,Rumania,11033.0,Romania
+1930,Russia,78462.0,Russia & former USSR
+1930,Scotland,14264.0,United Kingdom
+1930,Sweden,65735.0,Sweden
+1930,Switzerland,3671.0,Other Europe
+1930,Yugoslavia,16183.0,Yugoslavia & successors
+1950,All other and not reported,3894.0,Other & not reported
+1950,Asia,6120.0,Other Asia
+1950,Austria,24320.0,Austria
+1950,Canada--French,2576.0,Canada
+1950,Canada--Other,19103.0,Canada
+1950,Czechoslovakia,37208.0,Czechoslovakia
+1950,Denmark,7303.0,"Norway, Denmark & Finland"
+1950,England and Wales,19189.0,United Kingdom
+1950,Finland,1787.0,"Norway, Denmark & Finland"
+1950,France,3586.0,Other Europe
+1950,Germany,68297.0,Germany
+1950,Greece,14351.0,Greece
+1950,Hungary,15112.0,Hungary
+1950,Ireland,32265.0,Ireland
+1950,Italy,64661.0,Italy
+1950,Lithuania,26793.0,Lithuania
+1950,Mexico,9881.0,Mexico
+1950,Netherlands,6869.0,Other Europe
+1950,Northern Ireland,843.0,Ireland
+1950,Norway,12028.0,"Norway, Denmark & Finland"
+1950,Other America,2697.0,Caribbean & South America
+1950,Other Europe,11097.0,Other Europe
+1950,Poland,102759.0,Poland
+1950,Romania,5434.0,Romania
+1950,Scotland,10205.0,United Kingdom
+1950,Sweden,36858.0,Sweden
+1950,USSR,56035.0,Russia & former USSR
+1950,Yugoslavia,12612.0,Yugoslavia & successors
+1970,Africa,2177.0,Africa
+1970,All other,1103.0,Other & not reported
+1970,Austria,13223.0,Austria
+1970,Canada,13933.0,Canada
+1970,China,5300.0,China
+1970,Cuba,14339.0,Caribbean & South America
+1970,Czechoslovakia,15922.0,Czechoslovakia
+1970,Denmark,2909.0,"Norway, Denmark & Finland"
+1970,Finland,817.0,"Norway, Denmark & Finland"
+1970,France,3044.0,Other Europe
+1970,Germany,48386.0,Germany
+1970,Greece,19864.0,Greece
+1970,Hungary,8915.0,Hungary
+1970,Ireland,17812.0,Ireland
+1970,Italy,47903.0,Italy
+1970,Japan,3322.0,Japan
+1970,Lithuania,15654.0,Lithuania
+1970,Mexico,42394.0,Mexico
+1970,Netherlands,3665.0,Other Europe
+1970,Norway,4518.0,"Norway, Denmark & Finland"
+1970,Not reported,16205.0,Other & not reported
+1970,Other America,17906.0,Caribbean & South America
+1970,Other Asia,16063.0,Other Asia
+1970,Other Europe,9112.0,Other Europe
+1970,Poland,66219.0,Poland
+1970,Portugal,211.0,Other Europe
+1970,Rumania,4661.0,Romania
+1970,Southwest Asia,7545.0,Middle East
+1970,Sweden,10924.0,Sweden
+1970,Switzerland,1384.0,Other Europe
+1970,U.S.S.R.,27295.0,Russia & former USSR
+1970,United Kingdom,18985.0,United Kingdom
+1970,Yugoslavia,19004.0,Yugoslavia & successors
+1990,Africa: Cape Verde,0.0,Africa
+1990,Africa: Egypt,1196.0,Africa
+1990,Africa: Ethiopia,744.0,Africa
+1990,Africa: Ghana,977.0,Africa
+1990,Africa: Kenya,309.0,Africa
+1990,Africa: Morocco,327.0,Africa
+1990,Africa: Nigeria,2455.0,Africa
+1990,Africa: Other Africa,2049.0,Africa
+1990,Africa: Senegal,11.0,Africa
+1990,Africa: South Africa,620.0,Africa
+1990,Asia: Afghanistan,214.0,Other Asia
+1990,Asia: Burma,671.0,Other Asia
+1990,Asia: Cambodia,1640.0,Other Asia
+1990,Asia: China,12834.0,China
+1990,Asia: Hong Kong,3516.0,China
+1990,Asia: India,24718.0,India
+1990,Asia: Indonesia,401.0,Other Asia
+1990,Asia: Iran,3666.0,Middle East
+1990,Asia: Iraq,7205.0,Middle East
+1990,Asia: Israel,3111.0,Middle East
+1990,Asia: Japan,6561.0,Japan
+1990,Asia: Jordan,3128.0,Middle East
+1990,Asia: Korea,22841.0,Korea
+1990,Asia: Laos,1217.0,Other Asia
+1990,Asia: Lebanon,1430.0,Middle East
+1990,Asia: Malaysia,551.0,Other Asia
+1990,Asia: Other Asian,4070.0,Other Asia
+1990,Asia: Pakistan,6502.0,Other Asia
+1990,Asia: Philippines,36343.0,Philippines
+1990,Asia: Saudi Arabia,432.0,Middle East
+1990,Asia: Syria,1612.0,Middle East
+1990,Asia: Taiwan,3915.0,China
+1990,Asia: Thailand,3099.0,Other Asia
+1990,Asia: Turkey,1375.0,Middle East
+1990,Asia: Vietnam,5686.0,Vietnam
+1990,Europe: Austria,3979.0,Austria
+1990,Europe: Belgium,825.0,Other Europe
+1990,Europe: Czechoslovakia,4760.0,Czechoslovakia
+1990,Europe: Denmark,768.0,"Norway, Denmark & Finland"
+1990,Europe: Estonia,333.0,Russia & former USSR
+1990,Europe: Finland,202.0,"Norway, Denmark & Finland"
+1990,Europe: France,2390.0,Other Europe
+1990,Europe: Germany,22599.0,Germany
+1990,Europe: Greece,16612.0,Greece
+1990,Europe: Hungary,3628.0,Hungary
+1990,Europe: Ireland,10470.0,Ireland
+1990,Europe: Italy,24022.0,Italy
+1990,Europe: Latvia,1582.0,Russia & former USSR
+1990,Europe: Lithuania,5643.0,Lithuania
+1990,Europe: Netherlands,1906.0,Other Europe
+1990,Europe: Norway,1050.0,"Norway, Denmark & Finland"
+1990,Europe: Other Europe,1120.0,Other Europe
+1990,Europe: Poland,72366.0,Poland
+1990,Europe: Portugal,152.0,Other Europe
+1990,Europe: Romania,7483.0,Romania
+1990,Europe: Spain,873.0,Other Europe
+1990,Europe: Sweden,2506.0,Sweden
+1990,Europe: Switzerland,698.0,Other Europe
+1990,Europe: United Kingdom,10440.0,United Kingdom
+1990,Europe: Yugoslavia,16606.0,Yugoslavia & successors
+1990,North America: Canada,8366.0,Canada
+1990,North America: Caribbean: Antigua and Barbuda,39.0,Caribbean & South America
+1990,North America: Caribbean: Bahamas,174.0,Caribbean & South America
+1990,North America: Caribbean: Barbados,207.0,Caribbean & South America
+1990,North America: Caribbean: Cuba,9792.0,Caribbean & South America
+1990,North America: Caribbean: Dominican Republic,995.0,Caribbean & South America
+1990,North America: Caribbean: Grenada,0.0,Caribbean & South America
+1990,North America: Caribbean: Haiti,2669.0,Caribbean & South America
+1990,North America: Caribbean: Jamaica,4821.0,Caribbean & South America
+1990,North America: Caribbean: Other Caribbean,509.0,Caribbean & South America
+1990,North America: Caribbean: Trinidad/Tobago,561.0,Caribbean & South America
+1990,North America: Central America: Belize,2322.0,Central America
+1990,North America: Central America: Costa Rica,541.0,Central America
+1990,North America: Central America: El Salvador,3680.0,Central America
+1990,North America: Central America: Guatemala,11606.0,Central America
+1990,North America: Central America: Honduras,2089.0,Central America
+1990,North America: Central America: Nicaragua,907.0,Central America
+1990,North America: Central America: Other Central America,346.0,Central America
+1990,North America: Central America: Panama,1061.0,Central America
+1990,North America: Mexico,224927.0,Mexico
+1990,North America: Other North America,105.0,Other & not reported
+1990,Not reported,23289.0,Other & not reported
+1990,Oceania: Australia,784.0,Other & not reported
+1990,Oceania: Fiji,31.0,Other & not reported
+1990,Oceania: New Zealand,98.0,Other & not reported
+1990,Oceania: Other Oceania,36.0,Other & not reported
+1990,Oceania: Tonga,0.0,Other & not reported
+1990,Oceania: Western Samoa,9.0,Other & not reported
+1990,South America: Argentina,1962.0,Caribbean & South America
+1990,South America: Bolivia,719.0,Caribbean & South America
+1990,South America: Brazil,1720.0,Caribbean & South America
+1990,South America: Chile,784.0,Caribbean & South America
+1990,South America: Colombia,5630.0,Caribbean & South America
+1990,South America: Ecuador,5645.0,Caribbean & South America
+1990,South America: Guyana,806.0,Caribbean & South America
+1990,South America: Other South America,404.0,Caribbean & South America
+1990,South America: Peru,3087.0,Caribbean & South America
+1990,South America: Uruguay,257.0,Caribbean & South America
+1990,South America: Venezuela,597.0,Caribbean & South America
+1990,Soviet Union,17303.0,Russia & former USSR
+2000,Africa: Eastern Africa: Ethiopia,1144.0,Africa
+2000,Africa: Eastern Africa: Other Eastern Africa,2162.0,Africa
+2000,Africa: Northern Africa: Egypt,1306.0,Africa
+2000,Africa: Northern Africa: Other Northern Africa,1466.0,Africa
+2000,Africa: Southern Africa: South Africa,906.0,Africa
+2000,Africa: Western Africa: Ghana,2351.0,Africa
+2000,Africa: Western Africa: Nigeria,6342.0,Africa
+2000,Africa: Western Africa: Other Western Africa,1015.0,Africa
+2000,Africa: Western Africa: Sierra Leone,108.0,Africa
+2000,Americas: Caribbean: Barbados,207.0,Caribbean & South America
+2000,Americas: Caribbean: Cuba,7902.0,Caribbean & South America
+2000,Americas: Caribbean: Dominican Republic,1932.0,Caribbean & South America
+2000,Americas: Caribbean: Haiti,3797.0,Caribbean & South America
+2000,Americas: Caribbean: Jamaica,6449.0,Caribbean & South America
+2000,Americas: Caribbean: Other Carribean,932.0,Caribbean & South America
+2000,Americas: Caribbean: Trinidad and Tobago,746.0,Caribbean & South America
+2000,Americas: Central America: Mexico,430156.0,Mexico
+2000,Americas: Central America: Other Central America,32523.0,Central America
+2000,Americas: Northern America: Canada,7783.0,Canada
+2000,Americas: Northern America: Other Northern America,40.0,Other & not reported
+2000,Americas: South America: Argentina,2280.0,Caribbean & South America
+2000,Americas: South America: Bolivia,664.0,Caribbean & South America
+2000,Americas: South America: Brazil,2022.0,Caribbean & South America
+2000,Americas: South America: Chile,936.0,Caribbean & South America
+2000,Americas: South America: Colombia,7970.0,Caribbean & South America
+2000,Americas: South America: Ecuador,11594.0,Caribbean & South America
+2000,Americas: South America: Guyana,593.0,Caribbean & South America
+2000,Americas: South America: Other South America,844.0,Caribbean & South America
+2000,Americas: South America: Peru,4172.0,Caribbean & South America
+2000,Americas: South America: Venezuela,1405.0,Caribbean & South America
+2000,Asia: Eastern Asia: China,32179.0,China
+2000,Asia: Eastern Asia: Japan,8025.0,Japan
+2000,Asia: Eastern Asia: Korea,27397.0,Korea
+2000,Asia: Eastern Asia: Other Eastern Asia,208.0,Other Asia
+2000,Asia: South Central Asia: Afghanistan,355.0,Other Asia
+2000,Asia: South Central Asia: Bangladesh,1129.0,Other Asia
+2000,Asia: South Central Asia: India,48089.0,India
+2000,Asia: South Central Asia: Iran,3836.0,Middle East
+2000,Asia: South Central Asia: Other South Central Asia,851.0,Other Asia
+2000,Asia: South Central Asia: Pakistan,13832.0,Other Asia
+2000,Asia: South Eastern Asia: Cambodia,1889.0,Other Asia
+2000,Asia: South Eastern Asia: Indonesia,1025.0,Other Asia
+2000,Asia: South Eastern Asia: Laos,1164.0,Other Asia
+2000,Asia: South Eastern Asia: Malaysia,904.0,Other Asia
+2000,Asia: South Eastern Asia: Other South Eastern Asia,1197.0,Other Asia
+2000,Asia: South Eastern Asia: Philippines,43564.0,Philippines
+2000,Asia: South Eastern Asia: Thailand,4029.0,Other Asia
+2000,Asia: South Eastern Asia: Vietnam,10868.0,Vietnam
+2000,Asia: Western Asia: Armenia,85.0,Russia & former USSR
+2000,Asia: Western Asia: Iraq,8946.0,Middle East
+2000,Asia: Western Asia: Israel,3636.0,Middle East
+2000,Asia: Western Asia: Jordan,4697.0,Middle East
+2000,Asia: Western Asia: Lebanon,1731.0,Middle East
+2000,Asia: Western Asia: Other Western Asia,3230.0,Middle East
+2000,Asia: Western Asia: Syria,3286.0,Middle East
+2000,Asia: Western Asia: Turkey,2032.0,Middle East
+2000,Europe: Eastern Europe: Belarus,2935.0,Russia & former USSR
+2000,Europe: Eastern Europe: Bosnia and Herzegovina,8412.0,Yugoslavia & successors
+2000,Europe: Eastern Europe: Czechoslovakia,5362.0,Czechoslovakia
+2000,Europe: Eastern Europe: Hungary,2351.0,Hungary
+2000,Europe: Eastern Europe: Other Eastern Europe,18886.0,Other Europe
+2000,Europe: Eastern Europe: Poland,120979.0,Poland
+2000,Europe: Eastern Europe: Romania,9654.0,Romania
+2000,Europe: Eastern Europe: Russia,11743.0,Russia & former USSR
+2000,Europe: Eastern Europe: Ukraine,16201.0,Russia & former USSR
+2000,Europe: Eastern Europe: Yugoslavia,11254.0,Yugoslavia & successors
+2000,Europe: Northern Europe: Ireland,8821.0,Ireland
+2000,Europe: Northern Europe: Other Northern Europe,1275.0,"Norway, Denmark & Finland"
+2000,Europe: Northern Europe: Sweden,1311.0,Sweden
+2000,Europe: Northern Europe: United Kingdom,9109.0,United Kingdom
+2000,Europe: Southern Europe: Greece,14397.0,Greece
+2000,Europe: Southern Europe: Italy,18178.0,Italy
+2000,Europe: Southern Europe: Other Southern Europe,53.0,Other Europe
+2000,Europe: Southern Europe: Portugal,150.0,Other Europe
+2000,Europe: Southern Europe: Spain,1266.0,Other Europe
+2000,Europe: Western Europe: Austria,2617.0,Austria
+2000,Europe: Western Europe: France,2986.0,Other Europe
+2000,Europe: Western Europe: Germany,17161.0,Germany
+2000,Europe: Western Europe: Netherlands,1226.0,Other Europe
+2000,Europe: Western Europe: Other Western Europe,1563.0,Other Europe
+2000,Other Southern Africa,48.0,Africa
+2020-24,"Africa: Africa, n.e.c.",1404.0,Africa
+2020-24,Africa: Eastern Africa: Eritrea,502.0,Africa
+2020-24,Africa: Eastern Africa: Ethiopia,3720.0,Africa
+2020-24,Africa: Eastern Africa: Kenya,1080.0,Africa
+2020-24,Africa: Eastern Africa: Other Eastern Africa,1500.0,Africa
+2020-24,Africa: Eastern Africa: Somalia,607.0,Africa
+2020-24,Africa: Eastern Africa: Tanzania,685.0,Africa
+2020-24,Africa: Eastern Africa: Uganda,598.0,Africa
+2020-24,Africa: Eastern Africa: Zimbabwe,348.0,Africa
+2020-24,Africa: Middle Africa: Cameroon,1420.0,Africa
+2020-24,Africa: Middle Africa: Congo,277.0,Africa
+2020-24,Africa: Middle Africa: Democratic Republic of Congo,810.0,Africa
+2020-24,Africa: Middle Africa: Other Middle Africa,251.0,Africa
+2020-24,Africa: Northern Africa: Algeria,2352.0,Africa
+2020-24,Africa: Northern Africa: Egypt,2347.0,Africa
+2020-24,Africa: Northern Africa: Morocco,3389.0,Africa
+2020-24,Africa: Northern Africa: Other Northern Africa,594.0,Africa
+2020-24,Africa: Northern Africa: Sudan,526.0,Africa
+2020-24,Africa: Southern Africa: Other Southern Africa,35.0,Africa
+2020-24,Africa: Southern Africa: South Africa,1963.0,Africa
+2020-24,Africa: Western Africa: Cabo Verde,0.0,Africa
+2020-24,Africa: Western Africa: Ghana,5338.0,Africa
+2020-24,Africa: Western Africa: Ivory Coast,513.0,Africa
+2020-24,Africa: Western Africa: Liberia,245.0,Africa
+2020-24,Africa: Western Africa: Nigeria,16583.0,Africa
+2020-24,Africa: Western Africa: Other Western Africa,1286.0,Africa
+2020-24,Africa: Western Africa: Senegal,474.0,Africa
+2020-24,Africa: Western Africa: Sierra Leone,263.0,Africa
+2020-24,Africa: Western Africa: Togo,1088.0,Africa
+2020-24,Americas: Latin America: Caribbean: Bahamas,221.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Barbados,134.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Cuba,4730.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Dominica,114.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Dominican Republic,2193.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Grenada,59.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Haiti,2845.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Jamaica,5260.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Other Caribbean,150.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: St. Lucia,0.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: St. Vincent and the Grenadines,9.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: Trinidad and Tobago,483.0,Caribbean & South America
+2020-24,Americas: Latin America: Caribbean: West Indies,69.0,Caribbean & South America
+2020-24,Americas: Latin America: Central America: Belize,2657.0,Central America
+2020-24,Americas: Latin America: Central America: Costa Rica,921.0,Central America
+2020-24,Americas: Latin America: Central America: El Salvador,6132.0,Central America
+2020-24,Americas: Latin America: Central America: Guatemala,15731.0,Central America
+2020-24,Americas: Latin America: Central America: Honduras,7588.0,Central America
+2020-24,Americas: Latin America: Central America: Mexico,391769.0,Mexico
+2020-24,Americas: Latin America: Central America: Nicaragua,2255.0,Central America
+2020-24,Americas: Latin America: Central America: Other Central America,58.0,Central America
+2020-24,Americas: Latin America: Central America: Panama,848.0,Central America
+2020-24,Americas: Latin America: South America: Argentina,2558.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Bolivia,763.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Brazil,5451.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Chile,2107.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Colombia,13344.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Ecuador,16793.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Guyana,334.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Other South America,334.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Peru,7088.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Uruguay,281.0,Caribbean & South America
+2020-24,Americas: Latin America: South America: Venezuela,14676.0,Caribbean & South America
+2020-24,Americas: Northern America: Canada,10265.0,Canada
+2020-24,Americas: Northern America: Other Northern America,83.0,Other & not reported
+2020-24,"Asia: Asia, n.e.c.",5272.0,Other Asia
+2020-24,"Asia: Eastern Asia: China: China, excluding Hong Kong and Taiwan",45076.0,China
+2020-24,Asia: Eastern Asia: China: Hong Kong,3980.0,China
+2020-24,Asia: Eastern Asia: China: Taiwan,4307.0,China
+2020-24,Asia: Eastern Asia: Japan,6520.0,Japan
+2020-24,Asia: Eastern Asia: Korea,24753.0,Korea
+2020-24,Asia: Eastern Asia: Other Eastern Asia,3350.0,Other Asia
+2020-24,Asia: South Central Asia: Afghanistan,1961.0,Other Asia
+2020-24,Asia: South Central Asia: Bangladesh,1950.0,Other Asia
+2020-24,Asia: South Central Asia: Bhutan,0.0,Other Asia
+2020-24,Asia: South Central Asia: India,78586.0,India
+2020-24,Asia: South Central Asia: Iran,4971.0,Middle East
+2020-24,Asia: South Central Asia: Kazakhstan,920.0,Russia & former USSR
+2020-24,Asia: South Central Asia: Nepal,1847.0,Other Asia
+2020-24,Asia: South Central Asia: Other South Central Asia,3872.0,Other Asia
+2020-24,Asia: South Central Asia: Pakistan,16089.0,Other Asia
+2020-24,Asia: South Central Asia: Sri Lanka,883.0,Other Asia
+2020-24,Asia: South Central Asia: Uzbekistan,1095.0,Russia & former USSR
+2020-24,Asia: South Eastern Asia: Burma,2220.0,Other Asia
+2020-24,Asia: South Eastern Asia: Cambodia,1413.0,Other Asia
+2020-24,Asia: South Eastern Asia: Indonesia,1035.0,Other Asia
+2020-24,Asia: South Eastern Asia: Laos,817.0,Other Asia
+2020-24,Asia: South Eastern Asia: Malaysia,2097.0,Other Asia
+2020-24,Asia: South Eastern Asia: Other South Eastern Asia,12.0,Other Asia
+2020-24,Asia: South Eastern Asia: Philippines,53380.0,Philippines
+2020-24,Asia: South Eastern Asia: Singapore,758.0,Other Asia
+2020-24,Asia: South Eastern Asia: Thailand,4327.0,Other Asia
+2020-24,Asia: South Eastern Asia: Vietnam,11726.0,Vietnam
+2020-24,Asia: Western Asia: Armenia,425.0,Russia & former USSR
+2020-24,Asia: Western Asia: Azerbaijan,746.0,Russia & former USSR
+2020-24,Asia: Western Asia: Georgia,212.0,Middle East
+2020-24,Asia: Western Asia: Iraq,9642.0,Middle East
+2020-24,Asia: Western Asia: Israel,3000.0,Middle East
+2020-24,Asia: Western Asia: Jordan,7118.0,Middle East
+2020-24,Asia: Western Asia: Kuwait,1221.0,Middle East
+2020-24,Asia: Western Asia: Lebanon,2192.0,Middle East
+2020-24,Asia: Western Asia: Other Western Asia,342.0,Middle East
+2020-24,Asia: Western Asia: Saudi Arabia,2149.0,Middle East
+2020-24,Asia: Western Asia: Syria,4377.0,Middle East
+2020-24,Asia: Western Asia: Turkey,3606.0,Middle East
+2020-24,Asia: Western Asia: United Arab Emirates,770.0,Middle East
+2020-24,Asia: Western Asia: Yemen,1750.0,Middle East
+2020-24,Europe: Eastern Europe: Albania,3359.0,Other Europe
+2020-24,Europe: Eastern Europe: Belarus,4379.0,Russia & former USSR
+2020-24,Europe: Eastern Europe: Bosnia and Herzegovina,7999.0,Yugoslavia & successors
+2020-24,Europe: Eastern Europe: Bulgaria,10401.0,Other Europe
+2020-24,Europe: Eastern Europe: Croatia,2554.0,Yugoslavia & successors
+2020-24,Europe: Eastern Europe: Czechoslovakia,2734.0,Czechoslovakia
+2020-24,Europe: Eastern Europe: Hungary,874.0,Hungary
+2020-24,Europe: Eastern Europe: Latvia,840.0,Russia & former USSR
+2020-24,Europe: Eastern Europe: Lithuania,5027.0,Lithuania
+2020-24,Europe: Eastern Europe: Moldova,2691.0,Russia & former USSR
+2020-24,Europe: Eastern Europe: North Macedonia,1997.0,Yugoslavia & successors
+2020-24,Europe: Eastern Europe: Other Eastern Europe,6215.0,Other Europe
+2020-24,Europe: Eastern Europe: Poland,85124.0,Poland
+2020-24,Europe: Eastern Europe: Romania,9857.0,Romania
+2020-24,Europe: Eastern Europe: Russia,10536.0,Russia & former USSR
+2020-24,Europe: Eastern Europe: Serbia,5276.0,Yugoslavia & successors
+2020-24,Europe: Eastern Europe: Ukraine,25462.0,Russia & former USSR
+2020-24,"Europe: Europe, n.e.c.",1472.0,Other Europe
+2020-24,Europe: Northern Europe: Denmark,355.0,"Norway, Denmark & Finland"
+2020-24,Europe: Northern Europe: Ireland,4533.0,Ireland
+2020-24,Europe: Northern Europe: Norway,261.0,"Norway, Denmark & Finland"
+2020-24,Europe: Northern Europe: Other Northern Europe,153.0,"Norway, Denmark & Finland"
+2020-24,Europe: Northern Europe: Sweden,863.0,Sweden
+2020-24,Europe: Northern Europe: United Kingdom: England,3784.0,United Kingdom
+2020-24,Europe: Northern Europe: United Kingdom: Scotland,423.0,United Kingdom
+2020-24,"Europe: Northern Europe: United Kingdom: United Kingdom, excluding England and Scotland",4741.0,United Kingdom
+2020-24,Europe: Southern Europe: Greece,7155.0,Greece
+2020-24,Europe: Southern Europe: Italy,7508.0,Italy
+2020-24,Europe: Southern Europe: Other Southern Europe,11.0,Other Europe
+2020-24,Europe: Southern Europe: Portugal: Azores Islands,0.0,Other Europe
+2020-24,Europe: Southern Europe: Spain,2217.0,Other Europe
+2020-24,Europe: Western Europe: Austria,980.0,Austria
+2020-24,Europe: Western Europe: Belgium,380.0,Other Europe
+2020-24,Europe: Western Europe: France,4243.0,Other Europe
+2020-24,Europe: Western Europe: Germany,8734.0,Germany
+2020-24,Europe: Western Europe: Netherlands,898.0,Other Europe
+2020-24,Europe: Western Europe: Other Western Europe,22.0,Other Europe
+2020-24,Europe: Western Europe: Switzerland,619.0,Other Europe
+2020-24,Oceania: Australia and New Zealand Subregion: Australia,1897.0,Other & not reported
+2020-24,Oceania: Australia and New Zealand Subregion: Other Australian and New Zealand Subregion,295.0,Other & not reported
+2020-24,Oceania: Fiji,264.0,Other & not reported
+2020-24,Oceania: Marshall Islands,49.0,Other & not reported
+2020-24,Oceania: Micronesia,0.0,Other & not reported
+2020-24,"Oceania: Oceania, n.e.c.",334.0,Other & not reported
