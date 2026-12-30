@@ -8,7 +8,7 @@ def code(s): cells.append({"cell_type": "code", "id": f"c{len(cells):02d}", "met
 md(r"""
 # 01 · A century of immigrant Chicago: where the foreign-born lived, 1920 to today
 
-Which countries did Chicago's immigrants come from, and where in the city did they live, census by census? This notebook builds one table: **foreign-born residents by country group, by community area, for every census year that has the numbers.**
+Which countries did Chicago's immigrants come from, and where in the city did they live, census by census? This notebook builds one table: **foreign-born residents by country of birth, by community area, for every census year that has the numbers.**
 
 **Data:** NHGIS (IPUMS, University of Minnesota) census tract tables and tract boundaries, plus Census TIGER tract boundaries for 2000 and 2020.
 
@@ -28,7 +28,7 @@ Which countries did Chicago's immigrants come from, and where in the city did th
 
 **Comparing years.** Tract boundaries change every census, so each year is moved onto Chicago's 77 community areas. Each tract's counts are split by the share of its land in each community area, which assumes people were spread evenly within a tract.
 
-**Country groups.** Borders moved. 1920 "Russia" and 1950 "USSR" are later Russia, Ukraine, Belarus and the Baltics, and many people counted there were Jewish or Polish. "Czechoslovakia" and "Yugoslavia" later split. Countries are therefore grouped into about 25 stable groups. Section 3 prints every census label and the group it went to, so you can check. A few labels are broad: 1970's "Other America" mixes Central and South America (it goes to Caribbean & South America), and 2000 has no Lithuania line (Lithuanians fall in Other Europe that year).
+**Countries, not regions.** Each census label is kept as its own country, named as the Census reports it. Borders moved: 1920 and 1930 "Russia" is the Russian Empire, 1950 to 1990 is the USSR, and from 2000 Russia, Ukraine, Belarus and the other successor countries are listed separately. "Czechoslovakia" and "Yugoslavia" stay as the Census labels them. Where the Census itself didn't break a region into countries (1970's single "Africa" line, 2000's "Other Central America", which holds Guatemala, Honduras and El Salvador that year), the label becomes "Africa: country not listed" and so on, and it is never named as a neighborhood's largest group. Section 3 prints every label and the country it went to, so you can check.
 
 **To run:** Run All (Python 3 kernel, geo env). It reads your key from `~/.ipums_api_key`. The first run asks NHGIS for an extract, waits for it to be built (usually 5 to 15 minutes), then downloads it, about 550 MB (mostly the 1990 tract boundaries). Later runs use the saved files.
 """)
@@ -239,60 +239,93 @@ print(fb_t.groupby("year").agg(places=("label", "nunique"), foreign_born=("n", "
 """)
 
 md(r"""
-## 3 · Country groups
+## 3 · Countries
 
-Each census label goes to one group: first by the country name, then by its continent (for labels like "Other Eastern Europe"). The table below lists every label with its Cook County count, so a wrong assignment would show up here. Anything that fits no group lands in **Other & not reported**.
+Each census label becomes **one country**, named the way the Census reports it, with a few spelling and name fixes (Rumania → Romania, Persia → Iran, Burma → Myanmar). No countries are merged into regions. The only combinations are ones inside a single country: England, Scotland, Wales and Northern Ireland are counted together as the United Kingdom, and Canada's "French" and "other" lines are added together.
+
+Two kinds of label can't be split:
+- **Places the Census itself didn't break out**, such as 1970's single "Africa" line, 1950's single "Asia" line, or "Other Western Africa". These become "Africa: country not listed", "Asia: country not listed" and so on. They count toward totals but are never named as a neighborhood's largest group, because they aren't one group.
+- **Not reported / all other**, which goes to "Other & not reported".
+
+1920 and 1930 "Russia" means the Russian Empire's lands (the census asked where people were born, under the old borders), so it's labeled "Russian Empire". 1950 to 1990 are "USSR". From 2000 the successor countries (Russia, Ukraine, Belarus and others) are separate.
+
+The table below lists every label with its Cook County count and the country and region it was given, so a wrong assignment would show up here. Region is used only for map colors.
 """)
 
 code(r"""
-GROUPS = [   # order matters: first match wins
-    ("Ireland", r"ireland|irish free state|eire"),
-    ("United Kingdom", r"england|scotland|wales|whales|united kingdom|great britain"),
-    ("Germany", r"germany"),
-    ("Austria", r"austria"),
-    ("Hungary", r"hungary"),
-    ("Czechoslovakia", r"czech|slovakia"),
-    ("Poland", r"poland"),
-    ("Lithuania", r"lithuania"),
-    ("Russia & former USSR", r"russia|soviet|u\.?s\.?s\.?r|belarus|ukraine|latvia|estonia|moldova|armenia|azerbaijan|kazakhstan|uzbekistan"),
-    ("Sweden", r"sweden"),
-    ("Norway, Denmark & Finland", r"norway|denmark|finland|iceland|other northern europe"),
-    ("Italy", r"italy"),
-    ("Greece", r"greece"),
-    ("Yugoslavia & successors", r"yugoslavia|bosnia|serbia|croatia|slovenia|macedonia|montenegro|kosovo"),
-    ("Romania", r"rumania|romania"),
-    ("Mexico", r"mexico"),
-    ("Canada", r"canada"),
-    ("Central America", r"guatemala|honduras|salvador|nicaragua|costa rica|panama|belize|central america"),
-    ("Caribbean & South America", r"cuba|dominican|haiti|jamaica|trinidad|barbados|caribbean|west indies|colombia|ecuador|peru|venezuela|brazil|argentina|chile|bolivia|guyana|uruguay|paraguay|south america|other america|latin america"),
-    ("China", r"china|hong kong|taiwan|macau"),
-    ("Japan", r"japan"),
-    ("Korea", r"korea"),
-    ("Philippines", r"philippines"),
-    ("India", r"\bindia\b"),
-    ("Vietnam", r"vietnam|viet nam"),
-    ("Middle East", r"syria|palestine|persia|iran|iraq|israel|jordan|lebanon|turkey|southwest asia|western asia|saudi|yemen|kuwait"),
-    ("Other Asia", r"asia|pakistan|bangladesh|thailand|laos|cambodia|burma|indonesia|malaysia|nepal|sri lanka|afghanistan"),
-    ("Africa", r"africa|nigeria|ethiopia|egypt|ghana|kenya|morocco|liberia|cameroon|eritrea|somalia|sierra leone|cape verde|sudan"),
-    ("Other Europe", r"europe|belgium|france|netherlands|switzerland|luxenburg|luxemburg|luxembourg|portugal|azores|spain|bulgaria|albania"),
-]
 OTHER = "Other & not reported"
+FIX = {"rumania": "Romania", "luxenburg": "Luxembourg", "persia": "Iran", "burma": "Myanmar (Burma)",
+       "trinidad/tobago": "Trinidad and Tobago", "western samoa": "Samoa", "azores islands": "Portugal",
+       "cape verde": "Cabo Verde", "ivory coast": "Côte d'Ivoire", "congo": "Republic of the Congo",
+       "democratic republic of congo": "DR Congo", "irish free state": "Ireland",
+       "china, excluding hong kong and taiwan": "China", "u.s.s.r.": "USSR", "soviet union": "USSR", "ussr": "USSR",
+       "north macedonia": "North Macedonia"}
+UK = r"^(england|scotland|wales|whales|england and wales|northern ireland|united kingdom.*)$"
+CANADA = r"^canada"
+LEFTOVER = r"^(other countries|all other.*|not reported)$"
+REGION_ONLY = r"^(other\b.*|.*n\.e\.c\.|asia|africa|europe|southwest asia|west indies)$"
+REGION_RX = [   # for map colors only
+    ("Africa", r"africa|nigeria|ethiopia|egypt|ghana|kenya|morocco|liberia|cameroon|eritrea|somalia|sierra leone|"
+               r"cabo verde|cape verde|sudan|algeria|tanzania|uganda|zimbabwe|congo|ivory|côte|senegal|togo"),
+    ("Latin America", r"mexico|guatemala|honduras|salvador|nicaragua|costa rica|panama|belize|central america|"
+                      r"cuba|dominic|haiti|jamaica|trinidad|barbados|bahamas|grenada|antigua|lucia|vincent|caribbean|"
+                      r"west indies|colombia|ecuador|peru|venezuela|brazil|argentina|chile|bolivia|guyana|uruguay|"
+                      r"paraguay|south america|other america|latin america"),
+    ("Asia", r"asia|china|hong kong|taiwan|japan|korea|philippines|india|vietnam|pakistan|bangladesh|thailand|laos|"
+             r"cambodia|burma|myanmar|indonesia|malaysia|singapore|nepal|bhutan|sri lanka|afghanistan|syria|palestine|"
+             r"persia|iran|iraq|israel|jordan|lebanon|turkey|saudi|yemen|kuwait|emirates|armenia|azerbaijan|georgia|"
+             r"kazakhstan|uzbekistan"),
+    ("Oceania", r"oceania|australia|zealand|fiji|tonga|samoa|marshall|micronesia"),
+]
 
-def group_of(label):
-    parts = [p.lower() for p in label.split(": ")]
-    for text in reversed(parts):                 # most specific part first
-        for g, rx in GROUPS:
-            if re.search(rx, text):
-                return g
-    return OTHER
+def region_of(label):
+    t = label.lower()
+    if re.search(r"^north america: (canada|other north america)|northern america", t):
+        return "Europe & Canada"
+    for r_, rx in REGION_RX:
+        if re.search(rx, t):
+            return r_
+    return "Europe & Canada"
+
+def country_of(label, year):
+    parts = label.split(": ")
+    leaf = parts[-1].strip()
+    low = leaf.lower()
+    if re.match(LEFTOVER, low):
+        return OTHER
+    if re.match(CANADA, low) or (len(parts) > 1 and parts[0].lower().startswith("canada")):
+        return "Canada"
+    if re.match(REGION_ONLY, low):
+        cont = parts[0] if len(parts) > 1 else leaf
+        cont = re.sub(r"^(other|all other)\s+", "", cont, flags=re.I)
+        cont = {"Americas": "Americas", "North America": "Americas", "South America": "Americas",
+                "Southwest Asia": "Asia", "America": "Americas", "Countries": OTHER}.get(cont, cont)
+        if cont == OTHER:
+            return OTHER
+        if cont in ("Asian", "Asia"): cont = "Asia"
+        if "Africa" in cont: cont = "Africa"
+        return f"{cont}: country not listed"
+    if re.match(UK, low):
+        return "United Kingdom"
+    if low == "russia" and year in ("1920", "1930"):
+        return "Russian Empire"
+    return FIX.get(low, leaf)
+
+def residual(country):
+    return country == OTHER or country.endswith("country not listed")
 
 labels = fb_t.groupby(["year", "label"], as_index=False)["n"].sum()
-labels["group"] = labels.label.map(group_of)
-fb_t["group"] = fb_t.label.map(group_of)
+labels["group"] = [country_of(l, y) for l, y in zip(labels.label, labels.year)]
+labels["region"] = labels.label.map(region_of)
+labels.loc[labels.group == OTHER, "region"] = "Other"
+labels["residual"] = labels.group.map(residual)
+fb_t["group"] = [country_of(l, y) for l, y in zip(fb_t.label, fb_t.year)]
+group_region = (labels.groupby("group").region.agg(lambda s: s.mode().iloc[0]).rename("region").reset_index()
+                .assign(residual=lambda d: d.group.map(residual)))
 for y in YEARS:
     t = labels[labels.year == y].sort_values("n", ascending=False)
-    print(f"\n=== {y} ===")
-    print(t[["label", "group", "n"]].assign(n=t.n.round().astype(int)).to_string(index=False))
+    print(f"\n=== {y}: {t.group.nunique()} countries or leftovers ===")
+    print(t[["label", "group", "region", "n"]].assign(n=t.n.round().astype(int)).to_string(index=False))
 """)
 
 md(r"""
@@ -414,7 +447,7 @@ ca_pop["fb_share"] = ca_pop.foreign_born / ca_pop["pop"]
 
 city_groups = ca_fb.pivot_table(index="group", columns="year", values="n", aggfunc="sum").reindex(columns=list(YEARS))
 city_groups = city_groups.loc[city_groups.max(axis=1).sort_values(ascending=False).index]
-print("Foreign-born by group, whole city (rounded):")
+print("Foreign-born by country, whole city (rounded):")
 print(city_groups.round(-2).fillna(0).astype(int).to_string())
 """)
 
@@ -423,7 +456,7 @@ md(r"""
 """)
 
 code(r"""
-top = (ca_fb.sort_values("n", ascending=False).groupby(["year", "ca"]).head(1)
+top = (ca_fb[~ca_fb.group.map(residual)].sort_values("n", ascending=False).groupby(["year", "ca"]).head(1)
        .pivot(index="ca", columns="year", values="group").reindex(columns=list(YEARS)))
 lead = top.stack().groupby(level="year").value_counts().unstack(0).reindex(columns=list(YEARS)).fillna(0).astype(int)
 print("How many community areas each group leads:")
@@ -447,6 +480,7 @@ code(r"""
 ca_fb.to_csv(RES / "ca_foreign_born_by_group.csv", index=False)
 ca_pop.to_csv(RES / "ca_population.csv", index=False)
 labels.to_csv(RES / "label_groups.csv", index=False)
+group_region.to_csv(RES / "group_regions.csv", index=False)
 check.to_csv(RES / "city_totals_check.csv", index=False)
 cov.to_csv(RES / "ca_coverage.csv")
 fb_t.to_parquet(RES / "tract_foreign_born.parquet", index=False)

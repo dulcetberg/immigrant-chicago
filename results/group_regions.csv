@@ -1,0 +1,143 @@
+group,region,residual
+Afghanistan,Asia,False
+Africa: country not listed,Africa,True
+Albania,Europe & Canada,False
+Algeria,Africa,False
+Americas: country not listed,Latin America,True
+Antigua and Barbuda,Latin America,False
+Argentina,Latin America,False
+Armenia,Asia,False
+Asia: country not listed,Asia,True
+Australia,Oceania,False
+Austria,Europe & Canada,False
+Azerbaijan,Asia,False
+Bahamas,Latin America,False
+Bangladesh,Asia,False
+Barbados,Latin America,False
+Belarus,Europe & Canada,False
+Belgium,Europe & Canada,False
+Belize,Latin America,False
+Bhutan,Asia,False
+Bolivia,Latin America,False
+Bosnia and Herzegovina,Europe & Canada,False
+Brazil,Latin America,False
+Bulgaria,Europe & Canada,False
+Cabo Verde,Africa,False
+Cambodia,Asia,False
+Cameroon,Africa,False
+Canada,Europe & Canada,False
+Chile,Latin America,False
+China,Asia,False
+Colombia,Latin America,False
+Costa Rica,Latin America,False
+Croatia,Europe & Canada,False
+Cuba,Latin America,False
+Czechoslovakia,Europe & Canada,False
+Côte d'Ivoire,Africa,False
+DR Congo,Africa,False
+Denmark,Europe & Canada,False
+Dominica,Latin America,False
+Dominican Republic,Latin America,False
+Ecuador,Latin America,False
+Egypt,Africa,False
+El Salvador,Latin America,False
+Eritrea,Africa,False
+Estonia,Europe & Canada,False
+Ethiopia,Africa,False
+Europe: country not listed,Europe & Canada,True
+Fiji,Oceania,False
+Finland,Europe & Canada,False
+France,Europe & Canada,False
+Georgia,Asia,False
+Germany,Europe & Canada,False
+Ghana,Africa,False
+Greece,Europe & Canada,False
+Grenada,Latin America,False
+Guatemala,Latin America,False
+Guyana,Latin America,False
+Haiti,Latin America,False
+Honduras,Latin America,False
+Hong Kong,Asia,False
+Hungary,Europe & Canada,False
+India,Asia,False
+Indonesia,Asia,False
+Iran,Asia,False
+Iraq,Asia,False
+Ireland,Europe & Canada,False
+Israel,Asia,False
+Italy,Europe & Canada,False
+Jamaica,Latin America,False
+Japan,Asia,False
+Jordan,Asia,False
+Kazakhstan,Asia,False
+Kenya,Africa,False
+Korea,Asia,False
+Kuwait,Asia,False
+Laos,Asia,False
+Latvia,Europe & Canada,False
+Lebanon,Asia,False
+Liberia,Africa,False
+Lithuania,Europe & Canada,False
+Luxembourg,Europe & Canada,False
+Malaysia,Asia,False
+Marshall Islands,Oceania,False
+Mexico,Latin America,False
+Micronesia,Oceania,False
+Moldova,Europe & Canada,False
+Morocco,Africa,False
+Myanmar (Burma),Asia,False
+Nepal,Asia,False
+Netherlands,Europe & Canada,False
+New Zealand,Oceania,False
+Nicaragua,Latin America,False
+Nigeria,Africa,False
+North Macedonia,Europe & Canada,False
+Norway,Europe & Canada,False
+Oceania: country not listed,Oceania,True
+Other & not reported,Other,True
+Pakistan,Asia,False
+Palestine,Asia,False
+Panama,Latin America,False
+Peru,Latin America,False
+Philippines,Asia,False
+Poland,Europe & Canada,False
+Portugal,Europe & Canada,False
+Republic of the Congo,Africa,False
+Romania,Europe & Canada,False
+Russia,Europe & Canada,False
+Russian Empire,Europe & Canada,False
+Samoa,Oceania,False
+Saudi Arabia,Asia,False
+Senegal,Africa,False
+Serbia,Europe & Canada,False
+Sierra Leone,Africa,False
+Singapore,Asia,False
+Somalia,Africa,False
+South Africa,Africa,False
+Spain,Europe & Canada,False
+Sri Lanka,Asia,False
+St. Lucia,Latin America,False
+St. Vincent and the Grenadines,Latin America,False
+Sudan,Africa,False
+Sweden,Europe & Canada,False
+Switzerland,Europe & Canada,False
+Syria,Asia,False
+Taiwan,Asia,False
+Tanzania,Africa,False
+Thailand,Asia,False
+Togo,Africa,False
+Tonga,Oceania,False
+Trinidad and Tobago,Latin America,False
+Turkey,Asia,False
+USSR,Europe & Canada,False
+Uganda,Africa,False
+Ukraine,Europe & Canada,False
+United Arab Emirates,Asia,False
+United Kingdom,Europe & Canada,False
+Uruguay,Latin America,False
+Uzbekistan,Asia,False
+Venezuela,Latin America,False
+Vietnam,Asia,False
+Yemen,Asia,False
+Yugoslavia,Europe & Canada,False
+Zimbabwe,Africa,False

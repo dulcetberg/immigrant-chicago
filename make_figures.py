@@ -40,18 +40,13 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": TEXT, "axes.edg
 YEARS = ["1920", "1930", "1950", "1970", "1990", "2000", "2020-24"]
 XPOS = {"1920": 1920, "1930": 1930, "1950": 1950, "1970": 1970, "1990": 1990, "2000": 2000, "2020-24": 2022}
 WHITE_ONLY = {"1920", "1930", "1950"}
-LATIN = {"Mexico", "Central America", "Caribbean & South America"}
-ASIA = {"China", "Japan", "Korea", "Philippines", "India", "Vietnam", "Middle East", "Other Asia"}
+# Every country is its own group (notebook 01); region is only the map color family.
+_REG = pd.read_csv(RES / "group_regions.csv").set_index("group").region.to_dict()
 
 
 def region(group):
-    if group in LATIN:
-        return "Latin America"
-    if group in ASIA:
-        return "Asia"
-    if group == "Africa":
-        return "Africa"
-    return "Europe & Canada"
+    r = _REG.get(group, "Europe & Canada")
+    return r if r in ("Latin America", "Asia", "Africa") else "Europe & Canada"
 
 
 def footer(fig, y=0.015, what="Map"):
@@ -101,11 +96,11 @@ def leader_map(ax, year, labels=False):
 
 
 def legend_handles(include_nodata=True):
-    h = [mpatches.Patch(facecolor=BLUE, label="Europe & Canada"),
-         mpatches.Patch(facecolor=ORANGE, label="Mexico & Latin America"),
+    h = [mpatches.Patch(facecolor=BLUE, label="Europe or Canada"),
+         mpatches.Patch(facecolor=ORANGE, label="Latin America"),
          mpatches.Patch(facecolor=AQUA, label="Asia"),
          mpatches.Patch(facecolor=AQUA, hatch="////", edgecolor=BG, label="Africa"),
-         mpatches.Patch(facecolor=NOLEAD, label="No clear leader, or\nfewer than 500 immigrants")]
+         mpatches.Patch(facecolor=NOLEAD, label="No clear leader, or\nfewer than 500\nimmigrants")]
     if include_nodata:
         h.append(mpatches.Patch(facecolor=BG, edgecolor=LAND, label="Not yet covered by\ncensus tracts"))
     return h
@@ -114,7 +109,7 @@ def legend_handles(include_nodata=True):
 # ---- 1. hero map: largest group by census ------------------------------------------------------
 fig = plt.figure(figsize=(9, 9.3), facecolor=BG)
 fig.text(0.04, 0.975, "Chicago's neighborhoods, handed down", fontsize=19, fontweight="bold", va="top")
-fig.text(0.04, 0.943, "Where the largest immigrant group in each community area was born, by census",
+fig.text(0.04, 0.943, "The country where each community area's largest immigrant group was born, colored by world region",
          fontsize=11.5, color=SUB, va="top")
 w, h = 0.225, 0.31
 for i, y in enumerate(YEARS):
@@ -127,7 +122,7 @@ for i, y in enumerate(YEARS):
         ax.text(0.5, -0.02, "Mexican-born not counted", transform=ax.transAxes, fontsize=8, color=MUTED, ha="center")
 lax = fig.add_axes([0.75, 0.16, 0.24, 0.31]); lax.set_axis_off()
 lax.legend(handles=legend_handles(), loc="center left", frameon=False, fontsize=9.5, labelcolor=TEXT,
-           handlelength=1.6, handleheight=1.4, labelspacing=1.0, title="Largest group born in",
+           handlelength=1.6, handleheight=1.4, labelspacing=1.0, title="Largest group's\ncountry of birth is in",
            title_fontproperties={"size": 10, "weight": "bold"}).get_title().set_color(TEXT)
 fig.text(0.04, 0.12, "Each census was moved from its own tract lines onto today's 77 community areas. 1910, 1940, 1960 and 1980 have no\n"
          "comparable tract counts by country. Puerto Ricans are US citizens by birth and aren't counted as immigrants.",
@@ -169,10 +164,10 @@ print("wrote", OUT / "curve_dark.png")
 
 
 # ---- 3. who came: small multiples ---------------------------------------------------------------
-PANELS = [("Poland", "Poland"), ("Germany", "Germany"), ("Russia & former USSR", "Russian Empire / former USSR"),
-          ("Italy", "Italy"), ("Mexico", "Mexico"), ("Caribbean & South America", "Caribbean & South America"),
-          ("China", "China"), ("Africa", "Africa")]
+PANELS = [("Poland", "Poland"), ("Germany", "Germany"), ("Italy", "Italy"), ("Sweden", "Sweden"),
+          ("Mexico", "Mexico"), ("China", "China"), ("India", "India"), ("Philippines", "Philippines")]
 tot = fb.groupby(["group", "year"]).n.sum().unstack().reindex(columns=YEARS).fillna(0) / 1000
+tot = tot.reindex([p for p, _ in PANELS]).fillna(0)
 fig = plt.figure(figsize=(9, 8.6), facecolor=BG)
 fig.text(0.04, 0.965, "Who came: Chicagoans born in each place", fontsize=17, fontweight="bold", va="top")
 fig.text(0.04, 0.925, "Thousands of people, by census. Same scale in every panel.", fontsize=11, color=SUB, va="top")
@@ -188,7 +183,7 @@ for i, (g, title) in enumerate(PANELS):
             ax.text(XPOS[y], ymax * 0.04, "×", ha="center", va="bottom", fontsize=9, color=MUTED)
             continue
         ax.bar(XPOS[y], vals[y], width=6.5, color=col, edgecolor=BG, linewidth=0,
-               hatch="////" if g == "Africa" else None)
+               hatch="////" if region(g) == "Africa" else None)
     k = vals.idxmax()
     ax.text(XPOS[k], vals[k] + ymax * 0.04, f"{vals[k]:,.0f}k", ha="center", fontsize=9.5, fontweight="bold", color=TEXT)
     if k != "2020-24":
@@ -200,7 +195,7 @@ for i, (g, title) in enumerate(PANELS):
     ax.set_xticks([XPOS[y] for y in YEARS], [y if r == 3 else "" for y in YEARS], fontsize=8)
     ax.set_title(title, fontsize=11, color=TEXT, loc="left", fontweight="bold")
 fig.text(0.04, 0.125, "× = not counted that year: 1920-1950 tables count white immigrants only, and 1930 leaves out Mexican-born\n"
-         "residents. Russian Empire / former USSR includes today's Russia, Ukraine, Belarus and the Baltics.",
+         "residents. China excludes Hong Kong and Taiwan, which the census lists separately.",
          fontsize=9, color=MUTED, va="top", linespacing=1.45)
 footer(fig, what="Chart")
 fig.savefig(OUT / "who_dark.png", dpi=150, facecolor=BG)
@@ -214,7 +209,7 @@ CLOSE = [("Chinatown (Armour Square)", ["Armour Square"],
          ("Pilsen and Little Village", ["Lower West Side", "South Lawndale"],
           [("Czechoslovakia", "Czechoslovakia", "-"), ("Poland", "Poland", "--"), ("Mexico", "Mexico", "-")]),
          ("Albany Park", ["Albany Park"],
-          [("Russia & former USSR", "Russian Empire", "-"), ("Korea", "Korea", "-"), ("Mexico", "Mexico", "-")])]
+          [(("Russian Empire", "USSR"), "Russian Empire / USSR", "-"), ("Korea", "Korea", "-"), ("Mexico", "Mexico", "-")])]
 fig = plt.figure(figsize=(9, 5.9), facecolor=BG)
 fig.text(0.04, 0.955, "Three neighborhoods, a century each", fontsize=17, fontweight="bold", va="top")
 fig.text(0.04, 0.895, "Share of all residents born in each country", fontsize=11, color=SUB, va="top")
@@ -223,7 +218,9 @@ for i, (title, cas, lines) in enumerate(CLOSE):
     ax.axvspan(1913, 1958, color=LAND, alpha=0.55, linewidth=0)
     p = pop[pop.ca.isin(cas)].groupby("year")["pop"].sum().reindex(YEARS)
     for g, lab, ls in lines:
-        n = fb[fb.ca.isin(cas) & (fb.group == g)].groupby("year").n.sum().reindex(YEARS).fillna(0)
+        gs = g if isinstance(g, tuple) else (g,)
+        g = gs[0]
+        n = fb[fb.ca.isin(cas) & fb.group.isin(gs)].groupby("year").n.sum().reindex(YEARS).fillna(0)
         s = (n / p * 100)
         if g == "Mexico":
             s["1930"] = np.nan
@@ -234,8 +231,11 @@ for i, (title, cas, lines) in enumerate(CLOSE):
         ax.plot(xs, s.values, color=col, linestyle=ls, linewidth=2, marker="o", markersize=4.5,
                 markeredgecolor=BG, markeredgewidth=1)
         k = s.idxmax()
-        ax.text(XPOS[k] + (3 if k != "2020-24" else -2), s[k] + 2.2, lab, color=TEXT, fontsize=9,
-                ha="left" if k != "2020-24" else "right", path_effects=HALO)
+        if len(lab) > 14:      # long label: start it at the left edge so it stays inside the panel
+            ax.text(1916, s[k] + 2.2, lab, color=TEXT, fontsize=9, ha="left", path_effects=HALO)
+        else:
+            ax.text(XPOS[k] + (3 if k != "2020-24" else -2), s[k] + 2.2, lab, color=TEXT, fontsize=9,
+                    ha="left" if k != "2020-24" else "right", path_effects=HALO)
     ax.set_xlim(1913, 2029)
     ax.set_ylim(0, 52)
     ax.set_yticks([0, 10, 20, 30, 40, 50], [f"{t}%" for t in (0, 10, 20, 30, 40, 50)] if i == 0 else [], fontsize=9)

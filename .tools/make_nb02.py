@@ -8,7 +8,7 @@ def code(s): cells.append({"cell_type": "code", "id": f"c{len(cells):02d}", "met
 md(r"""
 # 02 · A century of immigrant Chicago: who led each neighborhood, and how sure we are
 
-Notebook 01 built foreign-born counts by country group for each community area and census. This one turns them into the story's numbers:
+Notebook 01 built foreign-born counts by country of birth for each community area and census. This one turns them into the story's numbers:
 
 1. **The citywide curve:** what share of Chicagoans were born abroad, census by census.
 2. **Who came:** each group's share of the city's immigrants over the century.
@@ -51,6 +51,9 @@ CLOSEUPS = ["Lower West Side", "South Lawndale", "Albany Park", "Uptown", "West 
 # ------------------
 
 fb = pd.read_csv(RES / "ca_foreign_born_by_group.csv", dtype={"year": str})
+# Leftovers are never a neighborhood's "largest group": "Other & not reported", and places the Census
+# didn't break into countries ("Africa: country not listed" and so on).
+fb["leftover"] = (fb.group == "Other & not reported") | fb.group.str.endswith("country not listed")
 pop = pd.read_csv(RES / "ca_population.csv", dtype={"year": str})
 areas = gpd.read_file(RES / "community_areas.gpkg")
 print(fb.shape, pop.shape, len(areas))
@@ -88,11 +91,11 @@ For every community area and census: the largest group, its count, the runner-up
 - **few immigrants:** fewer than 500.
 - **no data:** the year's tracts cover less than 80% of the community area.
 
-"Other & not reported" never counts as a leader. It's a leftover category, not a group.
+Leftovers never count as a leader: "Other & not reported", and the places the Census didn't break into countries ("Africa: country not listed" and so on). They aren't one group.
 """)
 
 code(r"""
-f = fb[fb.group != "Other & not reported"].sort_values("n", ascending=False)
+f = fb[~fb.leftover].sort_values("n", ascending=False)
 top2 = f.groupby(["year", "ca"]).head(2).copy()
 top2["rank"] = top2.groupby(["year", "ca"]).cumcount() + 1
 w = top2.pivot_table(index=["year", "ca"], columns="rank", values=["group", "n"], aggfunc="first")
@@ -114,19 +117,19 @@ lead["margin"] = lead.leader_n / lead.runner_up_n
 print(lead.pivot_table(index="status", columns="year", values="ca", aggfunc="count").reindex(columns=YEARS).fillna(0).astype(int).to_string())
 named = lead[lead.status == "leader"]
 counts = named.pivot_table(index="leader", columns="year", values="ca", aggfunc="count").reindex(columns=YEARS).fillna(0).astype(int)
-print("\nCommunity areas each group leads (clear leaders only):")
+print("\nCommunity areas each country leads (clear leaders only):")
 print(counts.loc[counts.max(axis=1).sort_values(ascending=False).index].to_string())
 """)
 
 md(r"""
-### Check: the African-born leaders in 2020-24
+### Check: every 2020-24 leader and close race
 
-In the first look (notebook 01), the African-born were the largest group in 7 community areas in 2020-24. Here they are with their counts, the runner-up and the status, so the claim can be judged before it's written.
+Every community area in 2020-24 with a clear leader or a close race, with counts and the runner-up, so each claim in the story can be checked before it's written.
 """)
 
 code(r"""
 cols = ["ca", "foreign_born", "leader", "leader_n", "runner_up", "runner_up_n", "margin", "status"]
-a = lead[(lead.year == "2020-24") & (lead.leader == "Africa")].sort_values("leader_n", ascending=False)
+a = lead[(lead.year == "2020-24") & lead.status.isin(["leader", "close"])].sort_values(["leader", "leader_n"], ascending=[True, False])
 print(a[cols].round(2).to_string(index=False))
 """)
 
@@ -155,7 +158,7 @@ The top three groups in each census, with counts and the share of the whole neig
 """)
 
 code(r"""
-fx = fb[fb.group != "Other & not reported"].merge(pop[["year", "ca", "pop"]], on=["year", "ca"])
+fx = fb[~fb.leftover].merge(pop[["year", "ca", "pop"]], on=["year", "ca"])
 fx["pct_of_people"] = fx.n / fx["pop"] * 100
 for ca in CLOSEUPS:
     t = fx[fx.ca == ca].sort_values("n", ascending=False).groupby("year").head(3)
@@ -177,7 +180,7 @@ code(r"""
 def top5(d):
     return d.nlargest(5).sum() / d.sum()
 big = g.where(g >= 5000)
-clu = fb[fb.group != "Other & not reported"].groupby(["group", "year"]).n.apply(top5).unstack().reindex(columns=YEARS)
+clu = fb[~fb.leftover].groupby(["group", "year"]).n.apply(top5).unstack().reindex(columns=YEARS)
 clu = clu.where(big.reindex(clu.index).notna())
 print((clu.dropna(how="all") * 100).round(0).to_string())
 """)

@@ -29,21 +29,21 @@ DESCRIPTION = ("In 1920, 30% of Chicagoans were white immigrants, mostly from Po
                "census counts, neighborhood by neighborhood.")
 OG_ALT = ("Two dark maps of Chicago's community areas side by side. In 1920, every area with a clear largest immigrant "
           "group is blue, for Europe. In 2020-24, most areas are orange, for Mexico and Latin America, with aqua areas "
-          "for Asia along the North Side lakefront and around Chinatown, hatched aqua areas for Africa on the South "
-          "Side and in Uptown, and blue left on the Northwest Side.")
+          "for Asian countries along the North Side and around Chinatown, hatched aqua areas on the South Side where "
+          "Nigerian-born residents lead, and blue for Poland on the Northwest Side.")
 
 FIGURES = {
     "[MAP: HANDOVER]": ("handover_map_dark.png", "01-handover-map.webp", "",
         "Seven small maps of Chicago's 77 community areas, one per census: 1920, 1930, 1950, 1970, 1990, 2000 and "
-        "2020-24. Each area is colored by where its largest immigrant group was born. From 1920 to 1950 almost every "
+        "2020-24. Each area is colored by the world region of the country where its largest immigrant group was born. From 1920 to 1950 almost every "
         "area with a clear leader is blue, for Europe and Canada. In 1970 orange areas for Mexico and Latin America "
         "appear on the Near West and Southwest Sides, in South Chicago, Woodlawn, Uptown and Edgewater, and aqua "
         "areas for Asia in Chinatown, Douglas and Lincoln Park. "
         "By 1990 and 2000 orange covers most of the West and Southwest Sides, and by 2020-24 most of the city, with "
-        "aqua for Asia on the North Side and near downtown, hatched aqua for Africa in Uptown and parts of the South "
-        "Side, and blue remaining on the Northwest Side. Dark brown areas have no clear leader or fewer than 500 "
+        "aqua for Asian countries on the North Side and near downtown, hatched aqua for Nigeria in three South Side "
+        "areas, and blue for Poland remaining on the Northwest Side. Dark brown areas have no clear leader or fewer than 500 "
         "immigrants.",
-        "Largest group in each community area, colored by region of birth. 1920 to 1950 count white immigrants only, "
+        "Largest group in each community area: one country, colored by its world region. 1920 to 1950 count white immigrants only, "
         "and 1930 leaves out Mexican-born residents. Puerto Ricans are US citizens by birth and aren't counted as "
         "immigrants."),
     "[CHART: CURVE]": ("curve_dark.png", "02-curve.webp", "",
@@ -55,16 +55,16 @@ FIGURES = {
     "[CHART: WHO]": ("who_dark.png", "03-who-came.webp", "",
         "Eight small bar charts on the same scale, showing thousands of Chicagoans born in each place by census. "
         "Poland peaks at 150,000 in 1930 and is 26,000 today. Germany peaks at 112,000 in 1920 and is 4,000 today. "
-        "The Russian Empire and former USSR peak at 102,000 in 1920 and are 16,000 today. Italy peaks at 74,000 in "
-        "1930 and is 3,000 today. Mexico rises from almost none to 292,000 in 2000 and is 222,000 today. The "
-        "Caribbean and South America reach 52,000 today, China 39,000 and Africa 28,000.",
-        "Same scale in every panel. An x marks a year when the group wasn't counted."),
+        "Italy peaks at 74,000 in 1930 and is 3,000 today. Sweden peaks at 66,000 in 1930 and is under 1,000 today. "
+        "Mexico rises from almost none to 292,000 in 2000 and is 222,000 today. China, counted from 1970, reaches "
+        "34,000 today, India 26,000, and the Philippines peaks at 23,000 in 1990 and is 21,000 today.",
+        "Same scale in every panel. An x marks a year when that country's immigrants weren't counted."),
     "[CHART: CLOSEUPS]": ("closeups_dark.png", "04-closeups.webp", "",
         "Three line charts of the share of all residents born in each country. Chinatown (Armour Square): Italian-born "
-        "about 13 percent in 1920 falling to near zero, Chinese-born rising from 12 percent in 1970 to 45 percent in "
-        "2020-24. Pilsen and Little Village: Czech-born 16 percent and Polish-born 11 percent in 1920, both near zero "
+        "about 13 percent in 1920 falling to near zero, Chinese-born rising from 12 percent in 1970 to 44 percent in "
+        "2000 and 42 percent in 2020-24. Pilsen and Little Village: Czech-born 16 percent and Polish-born 11 percent in 1920, both near zero "
         "by 1990; Mexican-born rising from 13 percent in 1970 to 47 percent in 2000 and 30 percent in 2020-24. Albany "
-        "Park: Russian Empire-born about 10 percent in 1930 and 1950, Korean-born 6 percent in 1990, Mexican-born 19 "
+        "Park: born in the Russian Empire or USSR about 10 percent in 1930 and 1950, Korean-born 6 percent in 1990, Mexican-born 19 "
         "percent in 2000 and 13 percent in 2020-24.",
         "Asian-born residents weren't counted before 1970, and Mexican-born residents weren't counted in 1930."),
 }
